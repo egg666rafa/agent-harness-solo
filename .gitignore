@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.state/
+*.sqlite3*
+.env
+.env.*
+config.local.*
