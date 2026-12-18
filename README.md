@@ -26,6 +26,22 @@ flowchart LR
 | **中断恢复** | 持久化工具写入意图与回执，进程退出后只在可对账的批次边界续跑。结果未知的写入保留记录并阻止重放。[运行时](solo/runtime.py) · [SQLite 账本](solo/ledger.py) |
 | **版本回退** | 每个已交付版本保留 Git 差异。回退只改变隔离副本的当前版本，原目录和历史下载可独立核对。[版本管理](solo/history.py) · [回退测试](tests/test_verified_delivery.py) |
 
+## 改价审批与中断恢复
+
+商家要求把大杯拿铁从 25 元改到 28 元，审批期间又改口为 26 元。用固定模型和独立的 SQLite 商品库模拟这笔操作，审批、工具派发和重启恢复走 Solo 运行时。[查看三项测试](tests/test_menu_recovery.py)
+
+| 发生了什么 | 重启或审批后核对到的结果 |
+| --- | --- |
+| 收到更正后，旧审批仍返回同意 | 28 元的操作没有派发。重新审批后只写入一次 26 元，库存仍为 7。 |
+| 工具写入前进程退出，商家手动改到 26 元 | 商品库只记录商家的写入。Solo 将调用标为 `unknown`，拒绝重试。 |
+| 工具已写入 26 元，进程在回执落盘前退出 | 商品库只记录 Solo 的一次写入。重启后同样拒绝重试。 |
+
+后两种情况的价格、库存和版本号完全相同。要判断这笔操作是否成功，还需要能关联到本次请求的回执。测试用商品库的写入明细核对实际执行者。
+
+安装测试依赖后可离线运行 `python -m pytest -q tests/test_menu_recovery.py`，无需 Docker 或模型密钥。
+
+类似的过期确认问题也出现在 [OceanBase PowerContext #3346](https://github.com/oceanbase/powercontext/pull/3346)。我补充了跨客户端回归测试和中英文文档。[上游评审](https://github.com/oceanbase/powercontext/pull/3346#pullrequestreview-6395065697)确认，另一端编辑或遗忘记录后，提交旧预览会返回 HTTP 409，记录保持不变。该 PR 已合并。
+
 ## 评测证据
 
 在一组 **12 题实模开发集压力测试**中，模型、任务、容器和评分器固定，每个检查点最多 3 次模型请求。加入「验证后显式提交」后，独立验收从 **5/12 提升至 12/12**，实报输入和输出 Token 合计减少 **28.2%**。后续候选在同样紧预算的分布外留出集上为 **0/5 → 0/5**。评测记录中保留了失败终态和重新标定资源后的对照。[评测口径与收据](docs/evidence.md)
@@ -40,4 +56,4 @@ python -m pip install -r requirements-test.txt
 python -m pytest -q tests
 ```
 
-公开快照的 15 项测试已通过。本仓展示持续开发项目的核心工程链路。独立评分与评测门禁参见 [EvalHarness](https://github.com/egg666rafa/eval-harness)。
+独立评分与评测门禁参见 [EvalHarness](https://github.com/egg666rafa/eval-harness)。
