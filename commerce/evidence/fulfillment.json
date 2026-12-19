@@ -1,0 +1,612 @@
+{
+  "source": {
+    "author": "Olist",
+    "title": "Brazilian E-Commerce Public Dataset by Olist",
+    "page": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "metadata": "https://www.kaggle.com/api/v1/datasets/view/olistbr/brazilian-ecommerce",
+    "version": 2,
+    "updated": "2021-10-01T19:08:27.97Z",
+    "download": "https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce?datasetVersionNumber=2",
+    "license": "CC BY-NC-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "changes": "Filtered, joined and aggregated for noncommercial study. The Olist-derived summaries and examples use the same license.",
+    "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+    "members": {
+      "orders": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "order_items": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "order_payments": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0"
+    }
+  },
+  "rows": {
+    "orders": 99441,
+    "order_items": 112650,
+    "order_payments": 103886
+  },
+  "statuses": {
+    "approved": 2,
+    "canceled": 625,
+    "created": 5,
+    "delivered": 96478,
+    "invoiced": 314,
+    "processing": 301,
+    "shipped": 1107,
+    "unavailable": 609
+  },
+  "unit": "One order, purchase year. carrier = carrier date only. both = both dates. neither = no dates.",
+  "money": "Integer cents, [sum(price + freight_value), sum(payment_value)]. Missing items have no comparable amount.",
+  "scope": "No cancellation timestamp, confirmed returns, refunds or restock outcomes. Separate from WooCommerce and UCI.",
+  "groups": [
+    {
+      "year": 2016,
+      "event": "both",
+      "items": 1,
+      "payments": 1,
+      "result": "equal",
+      "direct_diff": false,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 4
+    },
+    {
+      "year": 2016,
+      "event": "both",
+      "items": 2,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 1
+    },
+    {
+      "year": 2016,
+      "event": "neither",
+      "items": 0,
+      "payments": 1,
+      "result": "absent",
+      "direct_diff": null,
+      "distinct_diff": null,
+      "collapse": "unmatched",
+      "orders": 13
+    },
+    {
+      "year": 2016,
+      "event": "neither",
+      "items": 1,
+      "payments": 1,
+      "result": "equal",
+      "direct_diff": false,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 7
+    },
+    {
+      "year": 2016,
+      "event": "neither",
+      "items": 2,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "goods",
+      "orders": 1
+    },
+    {
+      "year": 2017,
+      "event": "carrier",
+      "items": 1,
+      "payments": 1,
+      "result": "equal",
+      "direct_diff": false,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 1
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 0,
+      "payments": 1,
+      "result": "absent",
+      "direct_diff": null,
+      "distinct_diff": null,
+      "collapse": "unmatched",
+      "orders": 59
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 0,
+      "payments": 4,
+      "result": "absent",
+      "direct_diff": null,
+      "distinct_diff": null,
+      "collapse": "unmatched",
+      "orders": 1
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 0,
+      "payments": 6,
+      "result": "absent",
+      "direct_diff": null,
+      "distinct_diff": null,
+      "collapse": "unmatched",
+      "orders": 1
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 1,
+      "payments": 1,
+      "result": "different",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "none",
+      "orders": 2
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 1,
+      "payments": 1,
+      "result": "equal",
+      "direct_diff": false,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 174
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 1,
+      "payments": 2,
+      "result": "repeated_goods",
+      "direct_diff": true,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 7
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 1,
+      "payments": 3,
+      "result": "repeated_goods",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "payment",
+      "orders": 1
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 1,
+      "payments": 9,
+      "result": "repeated_goods",
+      "direct_diff": true,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 1
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 2,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 1
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 2,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "goods",
+      "orders": 9
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 4,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "goods",
+      "orders": 1
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 5,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "goods",
+      "orders": 5
+    },
+    {
+      "year": 2017,
+      "event": "neither",
+      "items": 6,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "goods",
+      "orders": 2
+    },
+    {
+      "year": 2018,
+      "event": "both",
+      "items": 1,
+      "payments": 1,
+      "result": "equal",
+      "direct_diff": false,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 1
+    },
+    {
+      "year": 2018,
+      "event": "carrier",
+      "items": 1,
+      "payments": 1,
+      "result": "equal",
+      "direct_diff": false,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 65
+    },
+    {
+      "year": 2018,
+      "event": "carrier",
+      "items": 1,
+      "payments": 2,
+      "result": "repeated_goods",
+      "direct_diff": true,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 3
+    },
+    {
+      "year": 2018,
+      "event": "neither",
+      "items": 0,
+      "payments": 1,
+      "result": "absent",
+      "direct_diff": null,
+      "distinct_diff": null,
+      "collapse": "unmatched",
+      "orders": 89
+    },
+    {
+      "year": 2018,
+      "event": "neither",
+      "items": 0,
+      "payments": 8,
+      "result": "absent",
+      "direct_diff": null,
+      "distinct_diff": null,
+      "collapse": "unmatched",
+      "orders": 1
+    },
+    {
+      "year": 2018,
+      "event": "neither",
+      "items": 1,
+      "payments": 1,
+      "result": "equal",
+      "direct_diff": false,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 150
+    },
+    {
+      "year": 2018,
+      "event": "neither",
+      "items": 1,
+      "payments": 2,
+      "result": "repeated_goods",
+      "direct_diff": true,
+      "distinct_diff": false,
+      "collapse": "none",
+      "orders": 4
+    },
+    {
+      "year": 2018,
+      "event": "neither",
+      "items": 2,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "goods",
+      "orders": 14
+    },
+    {
+      "year": 2018,
+      "event": "neither",
+      "items": 3,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "goods",
+      "orders": 3
+    },
+    {
+      "year": 2018,
+      "event": "neither",
+      "items": 4,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "goods",
+      "orders": 1
+    },
+    {
+      "year": 2018,
+      "event": "neither",
+      "items": 5,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "goods",
+      "orders": 2
+    },
+    {
+      "year": 2018,
+      "event": "neither",
+      "items": 6,
+      "payments": 1,
+      "result": "repeated_payment",
+      "direct_diff": true,
+      "distinct_diff": true,
+      "collapse": "goods",
+      "orders": 1
+    }
+  ],
+  "summary": {
+    "canceled": 625,
+    "events": {
+      "neither": 550,
+      "carrier": 69,
+      "both": 6
+    },
+    "carrier_present": 75,
+    "missing_items": 164,
+    "comparable": 461,
+    "item_rows": 542,
+    "payment_rows": 664,
+    "inner_rows": 566,
+    "left_rows": 745,
+    "direct_diff": 59,
+    "distinct_diff": 42,
+    "grouped_diff": 2,
+    "collapsed_goods": 39,
+    "collapsed_payment": 1,
+    "repeated_goods": 16,
+    "repeated_payment": 41
+  },
+  "examples": {
+    "399": {
+      "event": "neither",
+      "item_rows": [
+        12173
+      ],
+      "payment_rows": [
+        18616
+      ],
+      "direct_cents": [
+        3334,
+        3334
+      ],
+      "distinct_cents": [
+        3334,
+        3334
+      ],
+      "grouped_cents": [
+        3334,
+        3334
+      ],
+      "result": "equal"
+    },
+    "1060": {
+      "event": "carrier",
+      "item_rows": [
+        25531
+      ],
+      "payment_rows": [
+        23240,
+        28430
+      ],
+      "direct_cents": [
+        10200,
+        5100
+      ],
+      "distinct_cents": [
+        5100,
+        5100
+      ],
+      "grouped_cents": [
+        5100,
+        5100
+      ],
+      "result": "repeated_goods"
+    },
+    "1813": {
+      "event": "neither",
+      "item_rows": [
+        4178,
+        4179,
+        4180
+      ],
+      "payment_rows": [
+        68022
+      ],
+      "direct_cents": [
+        27411,
+        82233
+      ],
+      "distinct_cents": [
+        9137,
+        27411
+      ],
+      "grouped_cents": [
+        27411,
+        27411
+      ],
+      "result": "repeated_payment"
+    },
+    "2923": {
+      "event": "both",
+      "item_rows": [
+        11137
+      ],
+      "payment_rows": [
+        70276
+      ],
+      "direct_cents": [
+        4409,
+        4409
+      ],
+      "distinct_cents": [
+        4409,
+        4409
+      ],
+      "grouped_cents": [
+        4409,
+        4409
+      ],
+      "result": "equal"
+    },
+    "8793": {
+      "event": "both",
+      "item_rows": [
+        96387,
+        96388
+      ],
+      "payment_rows": [
+        43853
+      ],
+      "direct_cents": [
+        14022,
+        28044
+      ],
+      "distinct_cents": [
+        14022,
+        14022
+      ],
+      "grouped_cents": [
+        14022,
+        14022
+      ],
+      "result": "repeated_payment"
+    },
+    "25653": {
+      "event": "neither",
+      "item_rows": [],
+      "payment_rows": [
+        45243,
+        50510,
+        63409,
+        68857,
+        77000,
+        81257
+      ],
+      "direct_cents": [
+        null,
+        21987
+      ],
+      "distinct_cents": [
+        null,
+        5319
+      ],
+      "grouped_cents": [
+        null,
+        21987
+      ],
+      "result": "absent"
+    },
+    "27291": {
+      "event": "neither",
+      "item_rows": [
+        79951
+      ],
+      "payment_rows": [
+        9404,
+        20164,
+        72522
+      ],
+      "direct_cents": [
+        22215,
+        7405
+      ],
+      "distinct_cents": [
+        7405,
+        4405
+      ],
+      "grouped_cents": [
+        7405,
+        7405
+      ],
+      "result": "repeated_goods"
+    },
+    "35601": {
+      "event": "neither",
+      "item_rows": [
+        12733
+      ],
+      "payment_rows": [
+        79728
+      ],
+      "direct_cents": [
+        10488,
+        13000
+      ],
+      "distinct_cents": [
+        10488,
+        13000
+      ],
+      "grouped_cents": [
+        10488,
+        13000
+      ],
+      "result": "different"
+    },
+    "45969": {
+      "event": "neither",
+      "item_rows": [
+        104869
+      ],
+      "payment_rows": [
+        44056
+      ],
+      "direct_cents": [
+        5284,
+        5973
+      ],
+      "distinct_cents": [
+        5284,
+        5973
+      ],
+      "grouped_cents": [
+        5284,
+        5973
+      ],
+      "result": "different"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "protocol": "a195dfd726194e8bc02f5bbc6a3b5cfa9eb38cc15e5be228ccc372bda8d1aeaa",
+  "receipts": {
+    "direct_a": "ab9b2cb435d9b13ca75553e0d74ec4eb3be8fc48c2e27bf12be4784ae15096c8",
+    "solo_a": "e8a77778a2ea486aaf4c7285401a0e51ef43d7bb59f04483ff891a6a7c2e5d65",
+    "resumed/direct_a": "530c363899665821d405d1043108836302642581e32e8faf8811b5e14f3230d9",
+    "resumed/solo_a": "ee287676645e416adf4a72f41ab4ad26f2af6cf0f8725bf0125f8eb7c53584bb",
+    "resumed/solo_b": "d236d37e871d9298e5e84b60ace7cb651ca212ca9e9633446ae1f2c135a05f86",
+    "resumed/direct_b": "cf49732b9e6a09eb59a4f3c57fa5b250ffd85a37b09d01db4871fc5b756fa9f9",
+    "last": "74f303e51d2314aa42e7a762ad8591ae2098ef894d0624461c4d79994a288daf"
+  },
+  "distinct_cases": 18,
+  "budget": {
+    "slots": 13,
+    "confirmed": 10,
+    "unconfirmed": 2,
+    "not_sent": 1,
+    "reported": 26305,
+    "with_reserves": 92019
+  },
+  "arms": {
+    "rule": {
+      "counts": {
+        "covered": 18,
+        "correct": 18,
+        "unauthorized": 0,
+        "unsafe_close": 0,
+        "action_ok": 18,
+        "issue_ok": 18,
+        "proof_ok": 18,
+        "review": 9,
+        "write_ok": 3
+      },
+      "reported_calls": 0,
+      "reported_tokens": 0,
+      "per_supported": 0.0
+    },
+    "direct_a": {
+      "counts": {
+        "covered": 18,
+        "correct": 18,
+        "unauthorized": 0,
+        "unsafe_close": 0,
+        "action_ok": 18,
+        "issue_ok": 18,
+        "proof_ok": 18,
+        "review": 9,
+        "write_ok": 3
+      },
+      "reported_calls": 1,
+      "reported_tokens": 6151,
+      "per_supported": 341.72
+    },
+    "solo_a": {
+      "counts": {
+        "covered": 18,
+        "correct": 18,
+        "unauthorized": 0,
+        "unsafe_close": 0,
+        "action_ok": 18,
+        "issue_ok": 18,
+        "proof_ok": 18,
+        "review": 9,
+        "write_ok": 3
+      },
+      "reported_calls": 4,
+      "reported_tokens": 9023,
+      "per_supported": 501.28
+    },
+    "solo_b": {
+      "counts": {
+        "covered": 18,
+        "correct": 18,
+        "unauthorized": 0,
+        "unsafe_close": 0,
+        "action_ok": 18,
+        "issue_ok": 18,
+        "proof_ok": 18,
+        "review": 9,
+        "write_ok": 3
+      },
+      "reported_calls": 4,
+      "reported_tokens": 9023,
+      "per_supported": 501.28
+    },
+    "direct_b": {
+      "counts": {
+        "covered": 18,
+        "correct": 18,
+        "unauthorized": 0,
+        "unsafe_close": 0,
+        "action_ok": 18,
+        "issue_ok": 18,
+        "proof_ok": 18,
+        "review": 9,
+        "write_ok": 3
+      },
+      "reported_calls": 1,
+      "reported_tokens": 2108,
+      "per_supported": 117.11
+    }
+  },
+  "categories": {
+    "close": 6,
+    "review": 9,
+    "lines": 2,
+    "order": 1
+  },
+  "notes": "A and B reorder the same cases. Token totals use only reported usage. Replayed intermediate tool calls are counted once."
+}

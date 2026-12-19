@@ -1,0 +1,71 @@
+{
+  "terminal": "completed",
+  "reads": [],
+  "files": [
+    "checks.tsv",
+    "events.tsv",
+    "matches.tsv"
+  ],
+  "failure": null,
+  "arm": "direct_b",
+  "protocol": "a195dfd726194e8bc02f5bbc6a3b5cfa9eb38cc15e5be228ccc372bda8d1aeaa",
+  "driver": "6b189ae5db486a7d447c4d93429268d9124ef16d2e6caef9574dc4d51236018a",
+  "elapsed_ms": 6485,
+  "calls": [
+    {
+      "n": 7,
+      "arm": "direct_b",
+      "reserve": 20474,
+      "actual": 2108,
+      "details": {
+        "request_sha256": "5ef13b3db38c97e8e7f68f33e1d2818f55ba516cdf08d3919a590e7784de4ece",
+        "request_bytes": 6650,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "max_output": 3300,
+        "http": 200,
+        "confirmed_model": "gpt-6.3-astra",
+        "confirmed_effort": "low",
+        "status": "completed",
+        "usage": [
+          1997,
+          111
+        ],
+        "elapsed_ms": 6485
+      }
+    }
+  ],
+  "transport": [
+    {
+      "request_sha256": "5ef13b3db38c97e8e7f68f33e1d2818f55ba516cdf08d3919a590e7784de4ece",
+      "pre_send": [
+        "SSLEOFError",
+        "SSLEOFError"
+      ],
+      "dispatched": true
+    }
+  ],
+  "resumed_from": null,
+  "replay_count": 0,
+  "response_sha256": "857f8f81a01f9d581f8569a1371ea7a05ae712577a3f791af083bf9b593ff3ca",
+  "decisions": {
+    "T01": "split lines none",
+    "T02": "zero review original",
+    "T03": "edited review operator",
+    "T04": "excess review original",
+    "T05": "many review original",
+    "T06": "back close none",
+    "T07": "back close none",
+    "T08": "gap review log",
+    "T09": "pending order none",
+    "T10": "clean close none",
+    "T11": "credit close none",
+    "T12": "scrap close none",
+    "T13": "unknown review quality",
+    "T14": "one review original",
+    "T15": "unused close none",
+    "T16": "removed review ledger",
+    "T17": "missing review log",
+    "T18": "split lines none"
+  }
+}

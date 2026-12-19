@@ -1,0 +1,94 @@
+{
+  "turn": "f38a12f99ef8443eb0c66c8f40260ec5",
+  "terminal": "completed",
+  "cleanup": true,
+  "reads": [
+    {
+      "file": "events.tsv",
+      "start": 1,
+      "count": 15,
+      "verified": true,
+      "sha256": "34005cdf9eaeaa9449f19ae1581e6496c58a41e827b552d8c6d255015f434d9b"
+    },
+    {
+      "file": "checks.tsv",
+      "start": 1,
+      "count": 15,
+      "verified": true,
+      "sha256": "64f9805d4b3c8f42c42577578d71bc7e2dc7723299930c2b896609a477856b2e"
+    },
+    {
+      "file": "matches.tsv",
+      "start": 1,
+      "count": 5,
+      "verified": true,
+      "sha256": "3c8889825c8e71ab3229b6ddc5338b3a04ce2c39fe2c54811680aa354d8cba56"
+    }
+  ],
+  "files": [
+    "checks.tsv",
+    "events.tsv",
+    "matches.tsv"
+  ],
+  "failure": null,
+  "arm": "solo_a",
+  "protocol": "a195dfd726194e8bc02f5bbc6a3b5cfa9eb38cc15e5be228ccc372bda8d1aeaa",
+  "driver": "6b189ae5db486a7d447c4d93429268d9124ef16d2e6caef9574dc4d51236018a",
+  "elapsed_ms": 9390,
+  "calls": [
+    {
+      "n": 1,
+      "arm": "solo_a",
+      "reserve": 22620,
+      "actual": 2626,
+      "details": {
+        "request_sha256": "00cb3523402b7c0445489bd8d4e3e1bae678339094d12cd5193d70edf1ded382",
+        "request_bytes": 8796,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "max_output": 3300,
+        "http": 200,
+        "confirmed_model": "gpt-6.3-astra",
+        "confirmed_effort": "low",
+        "status": "completed",
+        "usage": [
+          2515,
+          111
+        ],
+        "elapsed_ms": 4109
+      }
+    }
+  ],
+  "transport": [
+    {
+      "request_sha256": "00cb3523402b7c0445489bd8d4e3e1bae678339094d12cd5193d70edf1ded382",
+      "pre_send": [
+        "SSLEOFError"
+      ],
+      "dispatched": true
+    }
+  ],
+  "resumed_from": "ee287676645e416adf4a72f41ab4ad26f2af6cf0f8725bf0125f8eb7c53584bb",
+  "replay_count": 3,
+  "response_sha256": "48694500c8aae175d36638327a8ef609de7461cf76bbf9971965661a83f601ee",
+  "decisions": {
+    "T01": "removed review ledger",
+    "T02": "excess review original",
+    "T03": "one review original",
+    "T04": "clean close none",
+    "T05": "unused close none",
+    "T06": "unknown review quality",
+    "T07": "edited review operator",
+    "T08": "scrap close none",
+    "T09": "pending order none",
+    "T10": "credit close none",
+    "T11": "split lines none",
+    "T12": "gap review log",
+    "T13": "missing review log",
+    "T14": "many review original",
+    "T15": "split lines none",
+    "T16": "back close none",
+    "T17": "zero review original",
+    "T18": "back close none"
+  }
+}

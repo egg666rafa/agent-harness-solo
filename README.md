@@ -1,4 +1,41 @@
-# AgentHarness Solo
+# AgentHarness Solo · 电商库存诊断与售后对账
+
+**两笔订单都在发货前取消了。店里都剩 5 件 A、2 件 B，为什么一笔要暂缓，另一笔只补 1 件 B？**
+
+**[对照两笔订单](https://egg666rafa.github.io/agent-harness-solo/)**　·　[看 37 秒短片](https://egg666rafa.github.io/agent-harness-solo/#video)　·　[试试审批后改库存](https://egg666rafa.github.io/agent-harness-solo/#approve)　·　[本地复现](commerce/README.md)
+
+[![T07 的 2 件 A 来自人工导入，T09 的 2 件 A 由订单退回。点击查看两笔订单的库存流水。](docs/preview.png)](https://egg666rafa.github.io/agent-harness-solo/)
+
+下单前，店里有 5 件 A、3 件 B。顾客买了 2 件 A 和 1 件 B。取消后，两笔订单里 A 都从 3 件变回了 5 件。
+
+| 工单 | 查到的流水 | 处理结果 |
+| --- | --- | --- |
+| **T07** | 人工导入把 A 调回了 5 件，原订单仍记着扣了 2 件 A。 | 先查导入凭证，保留原数。实验中直接按行回补，购物车能加到 **7 件 A**。 |
+| **T09** | 原订单已退回两件 A，轮到 B 时程序中断。 | 调用整单恢复，跳过 A，**只补回 1 件 B**，清除整单扣减标记。 |
+
+[试一次按行回补](https://egg666rafa.github.io/agent-harness-solo/#blind) · [对照处理结果](https://egg666rafa.github.io/agent-harness-solo/#safe) · [店铺原始记录](commerce/evidence/reconcile.json)
+
+## 从处理建议到实际写入
+
+| 环节 | 实验结果 | 实现与记录 |
+| --- | --- | --- |
+| 重现问题 | 以公开商家报障为线索，在 2 个 WooCommerce 版本、3 种配置下各跑 11 条取消与退款路径，共 **33 次**。 | [案例来源](commerce/data/after_sales.json) · [回放](commerce/after_sales.py) · [结果](commerce/evidence/after_sales.json) |
+| 诊断 | 同一组 18 张工单换序再测。规则、单次模型和 Solo 的最终建议均为 **18/18**。Solo 记录每次查过的证据。 | [诊断与判分](commerce/diagnosis.py) · [对照结果](commerce/evidence/triage/score.json) |
+| 执行前复查 | 3 份回补方案各测 3 种状态，执行 **3 次**，拦下 **6 次**。其中 3 次库存已经调回原数，流水仍有新改动。 | [复查逻辑](commerce/settle.py) · [9 次记录](commerce/evidence/triage/settlement.json) |
+| 重启后对账 | 在 6 个位置中断进程，再加入 3 次人工改量。9 个现场中，**1 次重新回补，3 次确认已完成，5 次转人工**。 | [逐个查看](https://egg666rafa.github.io/agent-harness-solo/#restart) · [SQLite 账本](solo/ledger.py) · [恢复逻辑](commerce/restart.py) · [记录](commerce/evidence/triage/restart.json) |
+
+例如，店铺已经写入，回执却没来得及保存。Solo 账本把原调用标为 `unknown`，阻止直接重发。重启后，程序核对订单行、扣减标记和库存流水，确认 A、B 都已回库，新增写入为 **0 次**。
+
+**另一组对账实验。** Olist 的 625 笔取消订单中，有 461 笔能比较商品、运费和支付金额。直接关联商品与支付明细会重复计数，出现 59 笔差异。按订单分别汇总再比较，差异剩 2 笔。[SQL 与数据来源](commerce/fulfillment.py) · [汇总结果](commerce/evidence/fulfillment.json)
+
+个人项目，使用 Docker 隔离店和公开数据，未连接真实商家或支付系统。egg666rafa 确定业务场景和核验重点，使用 Codex 辅助开发和验证。浏览器页面回放已保存的记录，可直接切换不同处理方式。
+
+---
+
+<details>
+<summary><strong>Solo 执行引擎 · 编码 Agent、交付验收与版本回退</strong></summary>
+
+## 编码 Agent
 
 **把编码 Agent 的回答变成可验证、可下载、可回退的代码交付。**
 
@@ -57,3 +94,5 @@ python -m pytest -q tests
 ```
 
 独立评分与评测门禁参见 [EvalHarness](https://github.com/egg666rafa/eval-harness)。
+
+</details>

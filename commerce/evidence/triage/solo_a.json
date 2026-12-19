@@ -1,0 +1,122 @@
+{
+  "turn": "aafb5037d1cb4ddbb2a11361bf32f32d",
+  "terminal": "failed",
+  "cleanup": true,
+  "reads": [
+    {
+      "file": "events.tsv",
+      "start": 1,
+      "count": 15,
+      "verified": true,
+      "sha256": "34005cdf9eaeaa9449f19ae1581e6496c58a41e827b552d8c6d255015f434d9b"
+    },
+    {
+      "file": "checks.tsv",
+      "start": 1,
+      "count": 15,
+      "verified": true,
+      "sha256": "64f9805d4b3c8f42c42577578d71bc7e2dc7723299930c2b896609a477856b2e"
+    },
+    {
+      "file": "matches.tsv",
+      "start": 1,
+      "count": 5,
+      "verified": true,
+      "sha256": "3c8889825c8e71ab3229b6ddc5338b3a04ce2c39fe2c54811680aa354d8cba56"
+    }
+  ],
+  "files": [
+    "checks.tsv",
+    "events.tsv",
+    "matches.tsv"
+  ],
+  "failure": null,
+  "arm": "solo_a",
+  "protocol": "a195dfd726194e8bc02f5bbc6a3b5cfa9eb38cc15e5be228ccc372bda8d1aeaa",
+  "elapsed_ms": 14265,
+  "calls": [
+    {
+      "n": 2,
+      "arm": "solo_a",
+      "reserve": 20197,
+      "actual": 1810,
+      "details": {
+        "request_sha256": "26f0cd88b0822b79d0addf0167c3344ebc28470026a360133f5e3abe91838f84",
+        "request_bytes": 6373,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "max_output": 3300,
+        "http": 200,
+        "confirmed_model": "gpt-6.3-astra",
+        "confirmed_effort": "low",
+        "status": "completed",
+        "usage": [
+          1781,
+          29
+        ],
+        "elapsed_ms": 4094
+      }
+    },
+    {
+      "n": 3,
+      "arm": "solo_a",
+      "reserve": 21295,
+      "actual": 2187,
+      "details": {
+        "request_sha256": "2c6ba5d4befe6c042aac44a459c03ef5977b169addf82661f09eb8fc7c59b47a",
+        "request_bytes": 7471,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "max_output": 3300,
+        "http": 200,
+        "confirmed_model": "gpt-6.3-astra",
+        "confirmed_effort": "low",
+        "status": "completed",
+        "usage": [
+          2158,
+          29
+        ],
+        "elapsed_ms": 3094
+      }
+    },
+    {
+      "n": 4,
+      "arm": "solo_a",
+      "reserve": 22047,
+      "actual": 2400,
+      "details": {
+        "request_sha256": "3833499b2732fd6c896cc03cfd6d19232f94859c4a1f8dbdbe30bdef5baafcc3",
+        "request_bytes": 8223,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "max_output": 3300,
+        "http": 200,
+        "confirmed_model": "gpt-6.3-astra",
+        "confirmed_effort": "low",
+        "status": "completed",
+        "usage": [
+          2371,
+          29
+        ],
+        "elapsed_ms": 3015
+      }
+    },
+    {
+      "n": 5,
+      "arm": "solo_a",
+      "reserve": 22620,
+      "actual": null,
+      "details": {
+        "request_sha256": "00cb3523402b7c0445489bd8d4e3e1bae678339094d12cd5193d70edf1ded382",
+        "request_bytes": 8796,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "max_output": 3300,
+        "exception": "URLError",
+        "elapsed_ms": 328
+      }
+    }
+  ],
+  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "decisions": {}
+}

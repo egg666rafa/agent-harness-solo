@@ -1,0 +1,1857 @@
+{
+  "environment": {
+    "wc": "11.4.1",
+    "db_image": "mariadb@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0",
+    "cli_image": "wordpress@sha256:763ed3990dea52127095dd77d94affa910569eb1840992887dcd9bc0e7145d0e",
+    "network": "catalog-lab-b068363032",
+    "cleanup": true,
+    "archives": {
+      "wp71.zip": "d1ae02b5ae18428031ffc3943659fa87ab361d827f4aa804adf9276e4dc75df6",
+      "wc1141.zip": "6070f03b539574e8f74e1fecbe46f310f8319bdc5b75e67f2c080c1f0834b478"
+    },
+    "wp": "7.1",
+    "db": "11.4.14-MariaDB-ubu2404",
+    "php": "8.3.38"
+  },
+  "folder": "restart-dye01kmq",
+  "code": "0b42de1d3ba5f0fb3cf5bfcff34b923090bf4b0da6f63d3b34f93cc7d3e11f33",
+  "upstream": {
+    "ledger.py": "68dad062f828c798e7a1ee83101f0374f55877a909914157781e3f2c64540e46",
+    "export_trace.py": "77b64e5c737e840356afa6263bfc079e02bbe0ae1d2338ff4d44c8fb44da1a0e"
+  },
+  "settlement": "c15550c8de815b656c343ea0a2f0bdc207f2eeb6432d2d931ec18be1a254badd",
+  "intent": {
+    "order": 13,
+    "action": "restore_lines",
+    "snapshot": "0be9505c924323009442bf6b718e0a63075ead2a42b6a43fc7f83ca962ebee34"
+  },
+  "results": {
+    "ready": {
+      "phase": "prepared",
+      "exit": 40,
+      "imports": [],
+      "persisted": "prepared",
+      "watermark": 0,
+      "snapshot": "0be9505c924323009442bf6b718e0a63075ead2a42b6a43fc7f83ca962ebee34",
+      "effect": "not_started",
+      "resumed": true,
+      "route": "new_call",
+      "before": {
+        "qty": [
+          3,
+          2,
+          7
+        ],
+        "debit": [
+          2,
+          1
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "46c6b59a0398b3f0fa22140efaa72b6677a43cd7361e97441e41628c08837b02",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "after": {
+        "qty": [
+          5,
+          3,
+          7
+        ],
+        "debit": [
+          null,
+          null
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "6547bc8f12a03954274814510653b4895ce8a769945bd2be03659fdd77ea2391",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 19,
+              "sku": "RAIL-B",
+              "old_value": "2",
+              "new_value": "3",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "trace": {
+        "terminal": "completed",
+        "timeline": [
+          [
+            "initial",
+            "prepared"
+          ],
+          [
+            "initial",
+            "not_started"
+          ],
+          [
+            "resume",
+            0
+          ],
+          [
+            "rechecked",
+            "prepared"
+          ],
+          [
+            "rechecked",
+            "dispatched"
+          ],
+          [
+            "rechecked",
+            "completed"
+          ]
+        ],
+        "effects": {
+          "initial": "not_started",
+          "rechecked": "completed"
+        },
+        "dispatches": [
+          "rechecked"
+        ],
+        "matched": 1
+      }
+    },
+    "edited_before_send": {
+      "phase": "prepared",
+      "exit": 40,
+      "imports": [
+        5
+      ],
+      "persisted": "prepared",
+      "watermark": 0,
+      "snapshot": "0be9505c924323009442bf6b718e0a63075ead2a42b6a43fc7f83ca962ebee34",
+      "effect": "not_started",
+      "resumed": true,
+      "route": "review_import",
+      "before": {
+        "qty": [
+          5,
+          2,
+          7
+        ],
+        "debit": [
+          2,
+          1
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "ecfea0d02568797454f695c6c3fbfcbe85cc17580efbdfb4bb05ca0e06be08e8",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "import",
+              "source_ref": ""
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "after": {
+        "qty": [
+          5,
+          2,
+          7
+        ],
+        "debit": [
+          2,
+          1
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "ecfea0d02568797454f695c6c3fbfcbe85cc17580efbdfb4bb05ca0e06be08e8",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "import",
+              "source_ref": ""
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "trace": {
+        "terminal": "stopped",
+        "timeline": [
+          [
+            "initial",
+            "prepared"
+          ],
+          [
+            "initial",
+            "not_started"
+          ],
+          [
+            "resume",
+            0
+          ]
+        ],
+        "effects": {
+          "initial": "not_started"
+        },
+        "dispatches": [],
+        "matched": 0
+      }
+    },
+    "no_store_call": {
+      "phase": "dispatched",
+      "exit": 41,
+      "imports": [],
+      "persisted": "dispatched",
+      "watermark": 0,
+      "snapshot": "0be9505c924323009442bf6b718e0a63075ead2a42b6a43fc7f83ca962ebee34",
+      "effect": "unknown",
+      "resumed": false,
+      "route": "review_dispatch",
+      "before": {
+        "qty": [
+          3,
+          2,
+          7
+        ],
+        "debit": [
+          2,
+          1
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "46c6b59a0398b3f0fa22140efaa72b6677a43cd7361e97441e41628c08837b02",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "after": {
+        "qty": [
+          3,
+          2,
+          7
+        ],
+        "debit": [
+          2,
+          1
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "46c6b59a0398b3f0fa22140efaa72b6677a43cd7361e97441e41628c08837b02",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "trace": {
+        "terminal": "interrupted",
+        "timeline": [
+          [
+            "initial",
+            "prepared"
+          ],
+          [
+            "initial",
+            "dispatched"
+          ],
+          [
+            "initial",
+            "unknown"
+          ]
+        ],
+        "effects": {
+          "initial": "unknown"
+        },
+        "dispatches": [
+          "initial"
+        ],
+        "matched": 0
+      }
+    },
+    "edited_after_dispatch": {
+      "phase": "dispatched",
+      "exit": 41,
+      "imports": [
+        5
+      ],
+      "persisted": "dispatched",
+      "watermark": 0,
+      "snapshot": "0be9505c924323009442bf6b718e0a63075ead2a42b6a43fc7f83ca962ebee34",
+      "effect": "unknown",
+      "resumed": false,
+      "route": "review_import",
+      "before": {
+        "qty": [
+          5,
+          2,
+          7
+        ],
+        "debit": [
+          2,
+          1
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "ecfea0d02568797454f695c6c3fbfcbe85cc17580efbdfb4bb05ca0e06be08e8",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "import",
+              "source_ref": ""
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "after": {
+        "qty": [
+          5,
+          2,
+          7
+        ],
+        "debit": [
+          2,
+          1
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "ecfea0d02568797454f695c6c3fbfcbe85cc17580efbdfb4bb05ca0e06be08e8",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "import",
+              "source_ref": ""
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "trace": {
+        "terminal": "interrupted",
+        "timeline": [
+          [
+            "initial",
+            "prepared"
+          ],
+          [
+            "initial",
+            "dispatched"
+          ],
+          [
+            "initial",
+            "unknown"
+          ]
+        ],
+        "effects": {
+          "initial": "unknown"
+        },
+        "dispatches": [
+          "initial"
+        ],
+        "matched": 0
+      }
+    },
+    "one_line": {
+      "phase": "one_line",
+      "exit": 42,
+      "imports": [],
+      "persisted": "dispatched",
+      "watermark": 0,
+      "snapshot": "0be9505c924323009442bf6b718e0a63075ead2a42b6a43fc7f83ca962ebee34",
+      "effect": "unknown",
+      "resumed": false,
+      "route": "review_change",
+      "before": {
+        "qty": [
+          5,
+          2,
+          7
+        ],
+        "debit": [
+          null,
+          1
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "af875deb46b087858b4afa814abc2d3287ee9cdc8f31e18a535ccba7f8ace9a4",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "after": {
+        "qty": [
+          5,
+          2,
+          7
+        ],
+        "debit": [
+          null,
+          1
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "af875deb46b087858b4afa814abc2d3287ee9cdc8f31e18a535ccba7f8ace9a4",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "trace": {
+        "terminal": "interrupted",
+        "timeline": [
+          [
+            "initial",
+            "prepared"
+          ],
+          [
+            "initial",
+            "dispatched"
+          ],
+          [
+            "initial",
+            "unknown"
+          ]
+        ],
+        "effects": {
+          "initial": "unknown"
+        },
+        "dispatches": [
+          "initial"
+        ],
+        "matched": 0
+      }
+    },
+    "no_receipt": {
+      "phase": "applied",
+      "exit": 43,
+      "imports": [],
+      "persisted": "dispatched",
+      "watermark": 0,
+      "snapshot": "0be9505c924323009442bf6b718e0a63075ead2a42b6a43fc7f83ca962ebee34",
+      "effect": "unknown",
+      "resumed": false,
+      "route": "verified_done",
+      "before": {
+        "qty": [
+          5,
+          3,
+          7
+        ],
+        "debit": [
+          null,
+          null
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "6547bc8f12a03954274814510653b4895ce8a769945bd2be03659fdd77ea2391",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 19,
+              "sku": "RAIL-B",
+              "old_value": "2",
+              "new_value": "3",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "after": {
+        "qty": [
+          5,
+          3,
+          7
+        ],
+        "debit": [
+          null,
+          null
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "6547bc8f12a03954274814510653b4895ce8a769945bd2be03659fdd77ea2391",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 19,
+              "sku": "RAIL-B",
+              "old_value": "2",
+              "new_value": "3",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "trace": {
+        "terminal": "interrupted",
+        "timeline": [
+          [
+            "initial",
+            "prepared"
+          ],
+          [
+            "initial",
+            "dispatched"
+          ],
+          [
+            "initial",
+            "unknown"
+          ]
+        ],
+        "effects": {
+          "initial": "unknown"
+        },
+        "dispatches": [
+          "initial"
+        ],
+        "matched": 0
+      }
+    },
+    "back_to_same": {
+      "phase": "applied",
+      "exit": 43,
+      "imports": [
+        6,
+        5
+      ],
+      "persisted": "dispatched",
+      "watermark": 0,
+      "snapshot": "0be9505c924323009442bf6b718e0a63075ead2a42b6a43fc7f83ca962ebee34",
+      "effect": "unknown",
+      "resumed": false,
+      "route": "review_import",
+      "before": {
+        "qty": [
+          5,
+          3,
+          7
+        ],
+        "debit": [
+          null,
+          null
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "6547bc8f12a03954274814510653b4895ce8a769945bd2be03659fdd77ea2391",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            },
+            {
+              "id": 20,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "6",
+              "source": "import",
+              "source_ref": ""
+            },
+            {
+              "id": 21,
+              "sku": "RAIL-A",
+              "old_value": "6",
+              "new_value": "5",
+              "source": "import",
+              "source_ref": ""
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 19,
+              "sku": "RAIL-B",
+              "old_value": "2",
+              "new_value": "3",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "after": {
+        "qty": [
+          5,
+          3,
+          7
+        ],
+        "debit": [
+          null,
+          null
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "6547bc8f12a03954274814510653b4895ce8a769945bd2be03659fdd77ea2391",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            },
+            {
+              "id": 20,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "6",
+              "source": "import",
+              "source_ref": ""
+            },
+            {
+              "id": 21,
+              "sku": "RAIL-A",
+              "old_value": "6",
+              "new_value": "5",
+              "source": "import",
+              "source_ref": ""
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 19,
+              "sku": "RAIL-B",
+              "old_value": "2",
+              "new_value": "3",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "trace": {
+        "terminal": "interrupted",
+        "timeline": [
+          [
+            "initial",
+            "prepared"
+          ],
+          [
+            "initial",
+            "dispatched"
+          ],
+          [
+            "initial",
+            "unknown"
+          ]
+        ],
+        "effects": {
+          "initial": "unknown"
+        },
+        "dispatches": [
+          "initial"
+        ],
+        "matched": 0
+      }
+    },
+    "receipt_only": {
+      "phase": "recorded",
+      "exit": 44,
+      "imports": [],
+      "persisted": "completed",
+      "watermark": 0,
+      "snapshot": "0be9505c924323009442bf6b718e0a63075ead2a42b6a43fc7f83ca962ebee34",
+      "effect": "completed",
+      "resumed": false,
+      "route": "verified_done",
+      "before": {
+        "qty": [
+          5,
+          3,
+          7
+        ],
+        "debit": [
+          null,
+          null
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "6547bc8f12a03954274814510653b4895ce8a769945bd2be03659fdd77ea2391",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 19,
+              "sku": "RAIL-B",
+              "old_value": "2",
+              "new_value": "3",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "after": {
+        "qty": [
+          5,
+          3,
+          7
+        ],
+        "debit": [
+          null,
+          null
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "6547bc8f12a03954274814510653b4895ce8a769945bd2be03659fdd77ea2391",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 19,
+              "sku": "RAIL-B",
+              "old_value": "2",
+              "new_value": "3",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "trace": {
+        "terminal": "interrupted",
+        "timeline": [
+          [
+            "initial",
+            "prepared"
+          ],
+          [
+            "initial",
+            "dispatched"
+          ],
+          [
+            "initial",
+            "completed"
+          ]
+        ],
+        "effects": {
+          "initial": "completed"
+        },
+        "dispatches": [
+          "initial"
+        ],
+        "matched": 1
+      }
+    },
+    "with_checkpoint": {
+      "phase": "checkpoint",
+      "exit": 45,
+      "imports": [],
+      "persisted": "completed",
+      "watermark": 1,
+      "snapshot": "0be9505c924323009442bf6b718e0a63075ead2a42b6a43fc7f83ca962ebee34",
+      "effect": "completed",
+      "resumed": true,
+      "route": "verified_done",
+      "before": {
+        "qty": [
+          5,
+          3,
+          7
+        ],
+        "debit": [
+          null,
+          null
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "6547bc8f12a03954274814510653b4895ce8a769945bd2be03659fdd77ea2391",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 19,
+              "sku": "RAIL-B",
+              "old_value": "2",
+              "new_value": "3",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "after": {
+        "qty": [
+          5,
+          3,
+          7
+        ],
+        "debit": [
+          null,
+          null
+        ],
+        "flag": false,
+        "cart": {
+          "RAIL-A": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "RAIL-B": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "SPARE": [
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        "view_sha256": "6547bc8f12a03954274814510653b4895ce8a769945bd2be03659fdd77ea2391",
+        "changes": {
+          "RAIL-A": [
+            {
+              "id": 16,
+              "sku": "RAIL-A",
+              "old_value": "5",
+              "new_value": "3",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 18,
+              "sku": "RAIL-A",
+              "old_value": "3",
+              "new_value": "5",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ],
+          "RAIL-B": [
+            {
+              "id": 17,
+              "sku": "RAIL-B",
+              "old_value": "3",
+              "new_value": "2",
+              "source": "order",
+              "source_ref": "13"
+            },
+            {
+              "id": 19,
+              "sku": "RAIL-B",
+              "old_value": "2",
+              "new_value": "3",
+              "source": "order_restore",
+              "source_ref": "13"
+            }
+          ]
+        }
+      },
+      "trace": {
+        "terminal": "completed",
+        "timeline": [
+          [
+            "initial",
+            "prepared"
+          ],
+          [
+            "initial",
+            "dispatched"
+          ],
+          [
+            "initial",
+            "completed"
+          ],
+          [
+            "resume",
+            1
+          ]
+        ],
+        "effects": {
+          "initial": "completed"
+        },
+        "dispatches": [
+          "initial"
+        ],
+        "matched": 1
+      }
+    }
+  }
+}

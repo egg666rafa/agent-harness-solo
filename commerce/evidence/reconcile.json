@@ -1,0 +1,4094 @@
+{
+  "environment": {
+    "wc": "11.4.1",
+    "db_image": "mariadb@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0",
+    "cli_image": "wordpress@sha256:763ed3990dea52127095dd77d94affa910569eb1840992887dcd9bc0e7145d0e",
+    "network": "catalog-lab-4daa4b1238",
+    "cleanup": true,
+    "archives": {
+      "wp71.zip": "d1ae02b5ae18428031ffc3943659fa87ab361d827f4aa804adf9276e4dc75df6",
+      "wc1141.zip": "6070f03b539574e8f74e1fecbe46f310f8319bdc5b75e67f2c080c1f0834b478"
+    },
+    "wp": "7.1",
+    "db": "11.4.14-MariaDB-ubu2404",
+    "php": "8.3.38"
+  },
+  "plugin": [
+    "1.0.1",
+    "632c34595c089980373e5620829f1fdc689058d86227a192197130b78e200d8d"
+  ],
+  "source": "7b3c13b19e1a40a1ed8b80061b4990375b02ba278d16999a81d29f98492d3883",
+  "checkpoint": {
+    "RAIL-A": [
+      {
+        "id": 1,
+        "sku": "RAIL-A",
+        "old_value": null,
+        "new_value": "5",
+        "source": "import",
+        "source_ref": ""
+      }
+    ],
+    "RAIL-B": [
+      {
+        "id": 6,
+        "sku": "RAIL-B",
+        "old_value": null,
+        "new_value": "3",
+        "source": "import",
+        "source_ref": ""
+      }
+    ]
+  },
+  "code": "5879b2c1bda80a507d34dc9d9b33190a2c6968e2622fca6e235a4d457100b37e",
+  "rows": {
+    "normal": {
+      "parent": "normal",
+      "before": {
+        "storage": "hpos",
+        "wc": "11.4.1",
+        "id": 13,
+        "status": "cancelled",
+        "total": "33.00",
+        "flag": false,
+        "lines": {
+          "RAIL-A": {
+            "id": 1,
+            "ordered": 2,
+            "total": "24",
+            "debit": null,
+            "returned": 0
+          },
+          "RAIL-B": {
+            "id": 2,
+            "ordered": 1,
+            "total": "9",
+            "debit": null,
+            "returned": 0
+          }
+        },
+        "refunds": [],
+        "notes": [
+          "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+          "Stock levels reduced: RAIL-A (5&rarr;3), RAIL-B (3&rarr;2)",
+          "Payment to be made upon delivery. Order status changed from Pending payment to Processing.",
+          "Email \"New order\" sent.",
+          "Stock levels increased: RAIL-A (3&rarr;5), RAIL-B (2&rarr;3)",
+          "Order status changed from Processing to Cancelled.",
+          "Email \"Cancelled order\" sent."
+        ],
+        "products": {
+          "RAIL-A": {
+            "id": 10,
+            "qty": 5,
+            "manage": true,
+            "status": "instock",
+            "price": "12",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 5,
+                "added": 5,
+                "sku": "RAIL-A",
+                "unit": "12"
+              },
+              {
+                "request": 6,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "RAIL-B": {
+            "id": 11,
+            "qty": 3,
+            "manage": true,
+            "status": "instock",
+            "price": "9",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 3,
+                "added": 3,
+                "sku": "RAIL-B",
+                "unit": "9"
+              },
+              {
+                "request": 4,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "SPARE": {
+            "id": 12,
+            "qty": 7,
+            "manage": true,
+            "status": "instock",
+            "price": "15",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 7,
+                "added": 7,
+                "sku": "SPARE",
+                "unit": "15"
+              },
+              {
+                "request": 8,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          }
+        }
+      },
+      "manual": null,
+      "changes": {
+        "RAIL-A": [
+          {
+            "id": 16,
+            "sku": "RAIL-A",
+            "old_value": "5",
+            "new_value": "3",
+            "source": "order",
+            "source_ref": "13"
+          },
+          {
+            "id": 18,
+            "sku": "RAIL-A",
+            "old_value": "3",
+            "new_value": "5",
+            "source": "order_restore",
+            "source_ref": "13"
+          }
+        ],
+        "RAIL-B": [
+          {
+            "id": 17,
+            "sku": "RAIL-B",
+            "old_value": "3",
+            "new_value": "2",
+            "source": "order",
+            "source_ref": "13"
+          },
+          {
+            "id": 19,
+            "sku": "RAIL-B",
+            "old_value": "2",
+            "new_value": "3",
+            "source": "order_restore",
+            "source_ref": "13"
+          }
+        ]
+      },
+      "attempts": {
+        "restore_order": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Stock levels reduced: RAIL-A (5&rarr;3), RAIL-B (3&rarr;2)",
+              "Payment to be made upon delivery. Order status changed from Pending payment to Processing.",
+              "Email \"New order\" sent.",
+              "Stock levels increased: RAIL-A (3&rarr;5), RAIL-B (2&rarr;3)",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Stock levels reduced: RAIL-A (5&rarr;3), RAIL-B (3&rarr;2)",
+              "Payment to be made upon delivery. Order status changed from Pending payment to Processing.",
+              "Email \"New order\" sent.",
+              "Stock levels increased: RAIL-A (3&rarr;5), RAIL-B (2&rarr;3)",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": true,
+          "closed": true
+        },
+        "restore_lines": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Stock levels reduced: RAIL-A (5&rarr;3), RAIL-B (3&rarr;2)",
+              "Payment to be made upon delivery. Order status changed from Pending payment to Processing.",
+              "Email \"New order\" sent.",
+              "Stock levels increased: RAIL-A (3&rarr;5), RAIL-B (2&rarr;3)",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Stock levels reduced: RAIL-A (5&rarr;3), RAIL-B (3&rarr;2)",
+              "Payment to be made upon delivery. Order status changed from Pending payment to Processing.",
+              "Email \"New order\" sent.",
+              "Stock levels increased: RAIL-A (3&rarr;5), RAIL-B (2&rarr;3)",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": true,
+          "closed": true
+        }
+      }
+    },
+    "never_debited": {
+      "parent": "never_debited",
+      "before": {
+        "storage": "hpos",
+        "wc": "11.4.1",
+        "id": 13,
+        "status": "cancelled",
+        "total": "33.00",
+        "flag": false,
+        "lines": {
+          "RAIL-A": {
+            "id": 1,
+            "ordered": 2,
+            "total": "24",
+            "debit": null,
+            "returned": 0
+          },
+          "RAIL-B": {
+            "id": 2,
+            "ordered": 1,
+            "total": "9",
+            "debit": null,
+            "returned": 0
+          }
+        },
+        "refunds": [],
+        "notes": [
+          "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+          "Order status changed from Pending payment to Cancelled.",
+          "Email \"Cancelled order\" sent."
+        ],
+        "products": {
+          "RAIL-A": {
+            "id": 10,
+            "qty": 5,
+            "manage": true,
+            "status": "instock",
+            "price": "12",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 5,
+                "added": 5,
+                "sku": "RAIL-A",
+                "unit": "12"
+              },
+              {
+                "request": 6,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "RAIL-B": {
+            "id": 11,
+            "qty": 3,
+            "manage": true,
+            "status": "instock",
+            "price": "9",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 3,
+                "added": 3,
+                "sku": "RAIL-B",
+                "unit": "9"
+              },
+              {
+                "request": 4,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "SPARE": {
+            "id": 12,
+            "qty": 7,
+            "manage": true,
+            "status": "instock",
+            "price": "15",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 7,
+                "added": 7,
+                "sku": "SPARE",
+                "unit": "15"
+              },
+              {
+                "request": 8,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          }
+        }
+      },
+      "manual": null,
+      "changes": {
+        "RAIL-A": [],
+        "RAIL-B": []
+      },
+      "attempts": {
+        "restore_order": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Pending payment to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Pending payment to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": true,
+          "closed": true
+        },
+        "restore_lines": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Pending payment to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Pending payment to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": true,
+          "closed": true
+        }
+      }
+    },
+    "before_line": {
+      "parent": "before_line",
+      "before": {
+        "storage": "hpos",
+        "wc": "11.4.1",
+        "id": 13,
+        "status": "cancelled",
+        "total": "33.00",
+        "flag": false,
+        "lines": {
+          "RAIL-A": {
+            "id": 1,
+            "ordered": 2,
+            "total": "24",
+            "debit": null,
+            "returned": 0
+          },
+          "RAIL-B": {
+            "id": 2,
+            "ordered": 1,
+            "total": "9",
+            "debit": null,
+            "returned": 0
+          }
+        },
+        "refunds": [],
+        "notes": [
+          "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+          "Order status changed from Processing to Cancelled.",
+          "Email \"Cancelled order\" sent."
+        ],
+        "products": {
+          "RAIL-A": {
+            "id": 10,
+            "qty": 3,
+            "manage": true,
+            "status": "instock",
+            "price": "12",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 5,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 6,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 3,
+                "added": 3,
+                "sku": "RAIL-A",
+                "unit": "12"
+              },
+              {
+                "request": 4,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "RAIL-B": {
+            "id": 11,
+            "qty": 3,
+            "manage": true,
+            "status": "instock",
+            "price": "9",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 3,
+                "added": 3,
+                "sku": "RAIL-B",
+                "unit": "9"
+              },
+              {
+                "request": 4,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "SPARE": {
+            "id": 12,
+            "qty": 7,
+            "manage": true,
+            "status": "instock",
+            "price": "15",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 7,
+                "added": 7,
+                "sku": "SPARE",
+                "unit": "15"
+              },
+              {
+                "request": 8,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          }
+        }
+      },
+      "manual": null,
+      "changes": {
+        "RAIL-A": [
+          {
+            "id": 16,
+            "sku": "RAIL-A",
+            "old_value": "5",
+            "new_value": "3",
+            "source": "cli",
+            "source_ref": "eval-file"
+          }
+        ],
+        "RAIL-B": []
+      },
+      "attempts": {
+        "restore_order": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": false,
+          "closed": false
+        },
+        "restore_lines": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": false,
+          "closed": false
+        }
+      }
+    },
+    "after_first": {
+      "parent": "after_first",
+      "before": {
+        "storage": "hpos",
+        "wc": "11.4.1",
+        "id": 13,
+        "status": "cancelled",
+        "total": "33.00",
+        "flag": false,
+        "lines": {
+          "RAIL-A": {
+            "id": 1,
+            "ordered": 2,
+            "total": "24",
+            "debit": 2,
+            "returned": 0
+          },
+          "RAIL-B": {
+            "id": 2,
+            "ordered": 1,
+            "total": "9",
+            "debit": null,
+            "returned": 0
+          }
+        },
+        "refunds": [],
+        "notes": [
+          "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+          "Order status changed from Processing to Cancelled.",
+          "Email \"Cancelled order\" sent."
+        ],
+        "products": {
+          "RAIL-A": {
+            "id": 10,
+            "qty": 3,
+            "manage": true,
+            "status": "instock",
+            "price": "12",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 5,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 6,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 3,
+                "added": 3,
+                "sku": "RAIL-A",
+                "unit": "12"
+              },
+              {
+                "request": 4,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "RAIL-B": {
+            "id": 11,
+            "qty": 3,
+            "manage": true,
+            "status": "instock",
+            "price": "9",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 3,
+                "added": 3,
+                "sku": "RAIL-B",
+                "unit": "9"
+              },
+              {
+                "request": 4,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "SPARE": {
+            "id": 12,
+            "qty": 7,
+            "manage": true,
+            "status": "instock",
+            "price": "15",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 7,
+                "added": 7,
+                "sku": "SPARE",
+                "unit": "15"
+              },
+              {
+                "request": 8,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          }
+        }
+      },
+      "manual": null,
+      "changes": {
+        "RAIL-A": [
+          {
+            "id": 16,
+            "sku": "RAIL-A",
+            "old_value": "5",
+            "new_value": "3",
+            "source": "order",
+            "source_ref": "13"
+          }
+        ],
+        "RAIL-B": []
+      },
+      "attempts": {
+        "restore_order": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": 2,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": 2,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": false,
+          "closed": false
+        },
+        "restore_lines": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent.",
+              "Stock levels increased: RAIL-A (3&rarr;5)"
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent.",
+              "Stock levels increased: RAIL-A (3&rarr;5)"
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": true,
+          "closed": true
+        }
+      }
+    },
+    "after_both": {
+      "parent": "after_both",
+      "before": {
+        "storage": "hpos",
+        "wc": "11.4.1",
+        "id": 13,
+        "status": "cancelled",
+        "total": "33.00",
+        "flag": false,
+        "lines": {
+          "RAIL-A": {
+            "id": 1,
+            "ordered": 2,
+            "total": "24",
+            "debit": 2,
+            "returned": 0
+          },
+          "RAIL-B": {
+            "id": 2,
+            "ordered": 1,
+            "total": "9",
+            "debit": 1,
+            "returned": 0
+          }
+        },
+        "refunds": [],
+        "notes": [
+          "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+          "Order status changed from Processing to Cancelled.",
+          "Email \"Cancelled order\" sent."
+        ],
+        "products": {
+          "RAIL-A": {
+            "id": 10,
+            "qty": 3,
+            "manage": true,
+            "status": "instock",
+            "price": "12",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 5,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 6,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 3,
+                "added": 3,
+                "sku": "RAIL-A",
+                "unit": "12"
+              },
+              {
+                "request": 4,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "RAIL-B": {
+            "id": 11,
+            "qty": 2,
+            "manage": true,
+            "status": "instock",
+            "price": "9",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 3,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 4,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 2,
+                "added": 2,
+                "sku": "RAIL-B",
+                "unit": "9"
+              }
+            ]
+          },
+          "SPARE": {
+            "id": 12,
+            "qty": 7,
+            "manage": true,
+            "status": "instock",
+            "price": "15",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 7,
+                "added": 7,
+                "sku": "SPARE",
+                "unit": "15"
+              },
+              {
+                "request": 8,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          }
+        }
+      },
+      "manual": null,
+      "changes": {
+        "RAIL-A": [
+          {
+            "id": 16,
+            "sku": "RAIL-A",
+            "old_value": "5",
+            "new_value": "3",
+            "source": "order",
+            "source_ref": "13"
+          }
+        ],
+        "RAIL-B": [
+          {
+            "id": 17,
+            "sku": "RAIL-B",
+            "old_value": "3",
+            "new_value": "2",
+            "source": "order",
+            "source_ref": "13"
+          }
+        ]
+      },
+      "attempts": {
+        "restore_order": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": 2,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": 1,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 2,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 2,
+                    "added": 2,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": 2,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": 1,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 2,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 2,
+                    "added": 2,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": false,
+          "closed": false
+        },
+        "restore_lines": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent.",
+              "Stock levels increased: RAIL-A (3&rarr;5), RAIL-B (2&rarr;3)"
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent.",
+              "Stock levels increased: RAIL-A (3&rarr;5), RAIL-B (2&rarr;3)"
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": true,
+          "closed": true
+        }
+      }
+    },
+    "interrupted_restore": {
+      "parent": "interrupted_restore",
+      "before": {
+        "storage": "hpos",
+        "wc": "11.4.1",
+        "id": 13,
+        "status": "cancelled",
+        "total": "33.00",
+        "flag": true,
+        "lines": {
+          "RAIL-A": {
+            "id": 1,
+            "ordered": 2,
+            "total": "24",
+            "debit": null,
+            "returned": 0
+          },
+          "RAIL-B": {
+            "id": 2,
+            "ordered": 1,
+            "total": "9",
+            "debit": 1,
+            "returned": 0
+          }
+        },
+        "refunds": [],
+        "notes": [
+          "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+          "Stock levels reduced: RAIL-A (5&rarr;3), RAIL-B (3&rarr;2)",
+          "Payment to be made upon delivery. Order status changed from Pending payment to Processing.",
+          "Email \"New order\" sent."
+        ],
+        "products": {
+          "RAIL-A": {
+            "id": 10,
+            "qty": 5,
+            "manage": true,
+            "status": "instock",
+            "price": "12",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 5,
+                "added": 5,
+                "sku": "RAIL-A",
+                "unit": "12"
+              },
+              {
+                "request": 6,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "RAIL-B": {
+            "id": 11,
+            "qty": 2,
+            "manage": true,
+            "status": "instock",
+            "price": "9",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 3,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 4,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 2,
+                "added": 2,
+                "sku": "RAIL-B",
+                "unit": "9"
+              }
+            ]
+          },
+          "SPARE": {
+            "id": 12,
+            "qty": 7,
+            "manage": true,
+            "status": "instock",
+            "price": "15",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 7,
+                "added": 7,
+                "sku": "SPARE",
+                "unit": "15"
+              },
+              {
+                "request": 8,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          }
+        }
+      },
+      "manual": null,
+      "changes": {
+        "RAIL-A": [
+          {
+            "id": 16,
+            "sku": "RAIL-A",
+            "old_value": "5",
+            "new_value": "3",
+            "source": "order",
+            "source_ref": "13"
+          },
+          {
+            "id": 18,
+            "sku": "RAIL-A",
+            "old_value": "3",
+            "new_value": "5",
+            "source": "order_restore",
+            "source_ref": "13"
+          }
+        ],
+        "RAIL-B": [
+          {
+            "id": 17,
+            "sku": "RAIL-B",
+            "old_value": "3",
+            "new_value": "2",
+            "source": "order",
+            "source_ref": "13"
+          }
+        ]
+      },
+      "attempts": {
+        "restore_order": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Stock levels reduced: RAIL-A (5&rarr;3), RAIL-B (3&rarr;2)",
+              "Payment to be made upon delivery. Order status changed from Pending payment to Processing.",
+              "Email \"New order\" sent.",
+              "Stock levels increased: RAIL-B (2&rarr;3)"
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Stock levels reduced: RAIL-A (5&rarr;3), RAIL-B (3&rarr;2)",
+              "Payment to be made upon delivery. Order status changed from Pending payment to Processing.",
+              "Email \"New order\" sent.",
+              "Stock levels increased: RAIL-B (2&rarr;3)"
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": true,
+          "closed": true
+        },
+        "restore_lines": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": true,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Stock levels reduced: RAIL-A (5&rarr;3), RAIL-B (3&rarr;2)",
+              "Payment to be made upon delivery. Order status changed from Pending payment to Processing.",
+              "Email \"New order\" sent.",
+              "Stock levels increased: RAIL-B (2&rarr;3)"
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": true,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Stock levels reduced: RAIL-A (5&rarr;3), RAIL-B (3&rarr;2)",
+              "Payment to be made upon delivery. Order status changed from Pending payment to Processing.",
+              "Email \"New order\" sent.",
+              "Stock levels increased: RAIL-B (2&rarr;3)"
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": true,
+          "closed": false
+        }
+      }
+    },
+    "manual": {
+      "parent": "after_both",
+      "before": {
+        "storage": "hpos",
+        "wc": "11.4.1",
+        "id": 13,
+        "status": "cancelled",
+        "total": "33.00",
+        "flag": false,
+        "lines": {
+          "RAIL-A": {
+            "id": 1,
+            "ordered": 2,
+            "total": "24",
+            "debit": 2,
+            "returned": 0
+          },
+          "RAIL-B": {
+            "id": 2,
+            "ordered": 1,
+            "total": "9",
+            "debit": 1,
+            "returned": 0
+          }
+        },
+        "refunds": [],
+        "notes": [
+          "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+          "Order status changed from Processing to Cancelled.",
+          "Email \"Cancelled order\" sent."
+        ],
+        "products": {
+          "RAIL-A": {
+            "id": 10,
+            "qty": 5,
+            "manage": true,
+            "status": "instock",
+            "price": "12",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 5,
+                "added": 5,
+                "sku": "RAIL-A",
+                "unit": "12"
+              },
+              {
+                "request": 6,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          },
+          "RAIL-B": {
+            "id": 11,
+            "qty": 2,
+            "manage": true,
+            "status": "instock",
+            "price": "9",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 3,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 4,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              },
+              {
+                "request": 2,
+                "added": 2,
+                "sku": "RAIL-B",
+                "unit": "9"
+              }
+            ]
+          },
+          "SPARE": {
+            "id": 12,
+            "qty": 7,
+            "manage": true,
+            "status": "instock",
+            "price": "15",
+            "held": 0,
+            "reservation_row": 0,
+            "cart": [
+              {
+                "request": 7,
+                "added": 7,
+                "sku": "SPARE",
+                "unit": "15"
+              },
+              {
+                "request": 8,
+                "added": 0,
+                "sku": null,
+                "unit": null
+              }
+            ]
+          }
+        }
+      },
+      "manual": {
+        "wp": "7.1",
+        "wc": "11.4.1",
+        "php": "8.3.38",
+        "db": "11.4.14-MariaDB-ubu2404",
+        "mapping": {
+          "SKU": "sku",
+          "Stock": "stock_quantity"
+        },
+        "counts": {
+          "imported": 0,
+          "imported_variations": 0,
+          "failed": 0,
+          "updated": 1,
+          "skipped": 0
+        },
+        "messages": [],
+        "percent": 100
+      },
+      "changes": {
+        "RAIL-A": [
+          {
+            "id": 16,
+            "sku": "RAIL-A",
+            "old_value": "5",
+            "new_value": "3",
+            "source": "order",
+            "source_ref": "13"
+          },
+          {
+            "id": 18,
+            "sku": "RAIL-A",
+            "old_value": "3",
+            "new_value": "5",
+            "source": "import",
+            "source_ref": ""
+          }
+        ],
+        "RAIL-B": [
+          {
+            "id": 17,
+            "sku": "RAIL-B",
+            "old_value": "3",
+            "new_value": "2",
+            "source": "order",
+            "source_ref": "13"
+          }
+        ]
+      },
+      "attempts": {
+        "restore_order": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": 2,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": 1,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 2,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 2,
+                    "added": 2,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": 2,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": 1,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent."
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 5,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 2,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  },
+                  {
+                    "request": 2,
+                    "added": 2,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": false,
+          "closed": false
+        },
+        "restore_lines": {
+          "after": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent.",
+              "Stock levels increased: RAIL-A (5&rarr;7), RAIL-B (2&rarr;3)"
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 6,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "repeat": {
+            "storage": "hpos",
+            "wc": "11.4.1",
+            "id": 13,
+            "status": "cancelled",
+            "total": "33.00",
+            "flag": false,
+            "lines": {
+              "RAIL-A": {
+                "id": 1,
+                "ordered": 2,
+                "total": "24",
+                "debit": null,
+                "returned": 0
+              },
+              "RAIL-B": {
+                "id": 2,
+                "ordered": 1,
+                "total": "9",
+                "debit": null,
+                "returned": 0
+              }
+            },
+            "refunds": [],
+            "notes": [
+              "Stock hold of 60 minutes applied to: <br>- RAIL-A (RAIL-A) &times; 2<br>- RAIL-B (RAIL-B) &times; 1",
+              "Order status changed from Processing to Cancelled.",
+              "Email \"Cancelled order\" sent.",
+              "Stock levels increased: RAIL-A (5&rarr;7), RAIL-B (2&rarr;3)"
+            ],
+            "products": {
+              "RAIL-A": {
+                "id": 10,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "12",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 5,
+                    "added": 5,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 6,
+                    "added": 6,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "RAIL-A",
+                    "unit": "12"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "RAIL-B": {
+                "id": 11,
+                "qty": 3,
+                "manage": true,
+                "status": "instock",
+                "price": "9",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 3,
+                    "added": 3,
+                    "sku": "RAIL-B",
+                    "unit": "9"
+                  },
+                  {
+                    "request": 4,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              },
+              "SPARE": {
+                "id": 12,
+                "qty": 7,
+                "manage": true,
+                "status": "instock",
+                "price": "15",
+                "held": 0,
+                "reservation_row": 0,
+                "cart": [
+                  {
+                    "request": 7,
+                    "added": 7,
+                    "sku": "SPARE",
+                    "unit": "15"
+                  },
+                  {
+                    "request": 8,
+                    "added": 0,
+                    "sku": null,
+                    "unit": null
+                  }
+                ]
+              }
+            }
+          },
+          "stable": true,
+          "balanced": false,
+          "closed": false
+        }
+      }
+    }
+  }
+}

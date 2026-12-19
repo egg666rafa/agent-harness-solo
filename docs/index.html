@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6fc" />
+    <title>订单取消后的库存核对 · AgentHarness Solo</title>
+    <meta
+      name="description"
+      content="对照 WooCommerce 隔离店的库存变更和 Solo 账本。两张取消单显示相同库存，一张要查人工改量，另一张只补 B 商品一件。"
+    />
+    <link rel="icon" href="box.svg" />
+    <link rel="stylesheet" href="stock.css" />
+    <script defer src="receipts.js"></script>
+    <script defer src="stock.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到案例</a>
+    <header>
+      <div class="wrap top">
+        <a href="#compare" class="logo"
+          ><img src="box.svg" width="36" height="36" alt="" />AgentHarness <b>Solo</b></a
+        >
+        <nav aria-label="库存实验">
+          <a href="#compare">取消回补</a>
+          <a href="#approve">审批复查</a>
+          <a href="#restart">中断恢复</a>
+          <a href="#results">实验记录</a>
+        </nav>
+        <div class="links">
+          <a class="source" href="https://github.com/egg666rafa/agent-harness-solo" aria-label="GitHub 源码"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m7 5-6 7 6 7m10-14 6 7-6 7M14 2l-4 20" /></svg
+            ><span>源码</span></a
+          >
+          <a class="film" href="#video"
+            ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4v16l15-8Z" fill="currentColor" /></svg
+            >看视频</a
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class="wrap">
+      <noscript
+        >交互回放需要 JavaScript。可直接打开<a
+          href="https://github.com/egg666rafa/agent-harness-solo/tree/main/commerce"
+          >实验原始记录</a
+        >。</noscript
+      >
+      <section id="compare-view" hidden>
+        <div class="title">
+          <div class="label">WooCommerce 隔离店<span></span>取消订单回放</div>
+          <h1>两笔取消单，库存该怎么补？</h1>
+          <p>两次实验中，顾客都买了 2 件 A 和 1 件 B，发货前取消。下单前，店里有 5 件 A、3 件 B。</p>
+        </div>
+        <div class="controls">
+          <div id="mode" aria-label="选择回放阶段">
+            <button type="button" data-step="initial">只看库存</button>
+            <button type="button" data-step="trace">查库存流水</button>
+            <button type="button" data-step="blind">按订单行回补</button>
+            <button type="button" data-step="safe">按核对结果处理</button>
+          </div>
+          <button type="button" id="reset">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 3v7h7" /></svg>重置
+          </button>
+        </div>
+        <div class="slips" id="orders" aria-live="polite"></div>
+        <div class="insight">
+          <div>
+            <h2 id="verdict"></h2>
+            <p id="reason"></p>
+          </div>
+          <button type="button" class="cta" id="advance"></button>
+        </div>
+        <details class="receipt" id="proof">
+          <summary>展开 SKU 流水和订单记录<span>＋</span></summary>
+          <div id="raw"></div>
+          <p>
+            两次回放从同一间测试店的备份开始。T07 和 T09 是实验工单号，原生订单号都为
+            13。仓库确认未发货是实验条件。<a
+              href="https://github.com/egg666rafa/agent-harness-solo/blob/main/commerce/evidence/reconcile.json"
+              >店铺原始记录 ↗</a
+            >
+          </p>
+        </details>
+      </section>
+
+      <section id="approve-view" hidden>
+        <div class="title">
+          <div class="label">执行前复查<span></span>工单 T09</div>
+          <h1>审批通过了，库存还对得上吗？</h1>
+          <p>原方案只补回 1 件 B。选择审批期间发生的事，看看执行程序还会不会写入。</p>
+        </div>
+        <div id="variants" class="switch" aria-label="审批期间的操作">
+          <button type="button" data-variant="fresh">库存没变</button>
+          <button type="button" data-variant="changed">A 改成 6 件</button>
+          <button type="button" data-variant="roundtrip">A 改成 6 件，又改回 5 件</button>
+        </div>
+        <div id="check" class="sheet" aria-live="polite"></div>
+        <div class="insight">
+          <div>
+            <h2>9 次复查，执行 3 次，拦下 6 次</h2>
+            <p>3 份回补方案各试了上面 3 种情况。即使库存调回原数，也能从流水里发现中途的改动。</p>
+          </div>
+          <a href="#restart" class="cta">再看一笔中断的操作 <span>→</span></a>
+        </div>
+        <div class="evidence">
+          <a href="https://github.com/egg666rafa/agent-harness-solo/blob/main/commerce/settle.py"
+            >执行前检查 ↗</a
+          ><a
+            href="https://github.com/egg666rafa/agent-harness-solo/blob/main/commerce/evidence/triage/settlement.json"
+            >9 份店铺记录 ↗</a
+          >
+        </div>
+      </section>
+      <section id="restart-view" hidden>
+        <div class="title">
+          <div class="label">进程重启<span></span>另一张隔离店订单</div>
+          <h1>没收到回执，能再补一次吗？</h1>
+          <p>这张订单要补 2 件 A 和 1 件 B。程序在不同位置退出，重启后先读 Solo 账本，再去店铺核对。</p>
+        </div>
+        <div class="faults sheet">
+          <div class="pick">
+            <label for="breaks">选择中断现场</label>
+            <select id="breaks"></select>
+            <div id="exit-list"></div>
+          </div>
+          <div id="trace" aria-live="polite"></div>
+        </div>
+        <div class="insight">
+          <div>
+            <h2>9 次中断，只有 1 次需要重新发起回补</h2>
+            <p>
+              3 次已补齐，核实后不用写。另 5
+              次交给人工复查。能否继续任务由账本判断，库存该不该动还要对照店铺。
+            </p>
+          </div>
+          <a href="#results" class="cta">查实验记录 <span>→</span></a>
+        </div>
+        <div class="evidence">
+          <a href="https://github.com/egg666rafa/agent-harness-solo/blob/main/commerce/restart.py"
+            >中断与恢复代码 ↗</a
+          ><a
+            href="https://github.com/egg666rafa/agent-harness-solo/blob/main/commerce/evidence/triage/restart.json"
+            >9 次过程记录 ↗</a
+          >
+        </div>
+      </section>
+      <section id="results-view" hidden>
+        <div class="title">
+          <div class="label">实验记录<span></span>WooCommerce · Solo · Olist</div>
+          <h1>从库存读数查到实际写入</h1>
+          <p>店铺操作在隔离环境中完成。公开订单用于对账，支付和退款均未接入真实商户。</p>
+        </div>
+        <div class="sheet results" id="results-table"></div>
+        <div class="insight">
+          <div>
+            <h2>本地核验</h2>
+            <p>在仓库根目录运行下方命令，使用 Python 3.12 即可核对回放、建议、审批与中断记录。</p>
+            <code>python commerce/verify.py</code>
+          </div>
+          <a class="cta" href="https://github.com/egg666rafa/agent-harness-solo/tree/main/commerce"
+            >运行说明和源码 <span>↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>AgentHarness Solo</span
+      ><a href="https://github.com/egg666rafa/agent-harness-solo/tree/main/commerce"
+        >库存实验与复现方法 ↗</a
+      >
+    </footer>
+    <dialog aria-labelledby="movie-title">
+      <div class="bar">
+        <b id="movie-title">取消订单的库存回补</b
+        ><button type="button" id="close" aria-label="关闭视频">×</button>
+      </div>
+      <div id="player"></div>
+      <a href="inventory.mp4" target="_blank" rel="noopener">单独打开视频 ↗</a>
+    </dialog>
+  </body>
+</html>

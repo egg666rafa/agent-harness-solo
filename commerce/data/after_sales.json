@@ -1,0 +1,49 @@
+{
+  "purpose": "取消时库存能否恢复，退款后能否重新上架。店铺是实验环境，公开发票仅做历史查询，不导入为店铺订单。",
+  "merchant": {
+    "posted": "2026-09-26",
+    "answer": "2026-09-28",
+    "url": "https://wordpress.org/support/topic/intermittent-woocommerce-order-stock-issue-stock-reserved-but-stock-reduction/",
+    "snapshot_sha256": "0a6d55255590353d021d052edb7e9b0e8aee8058c29d3533ee00c8dee8e173b6",
+    "observations": "货到付款，订单显示处理中，行项目记录了扣减，整单标记仍为否。商家报告取消后未恢复库存。相邻订单正常。回复建议查中断及服务器日志，真实原因未知。",
+    "versions": "WordPress 7.1 / WooCommerce 11.1 / PHP 8.2 / HPOS off"
+  },
+  "reports": [
+    ["2020-08-27", "https://github.com/woocommerce/woocommerce/issues/27504", "退款未回库，切至挂起并删除订单行后是否重复回库", "b7f309cd6b62a38dcf7176fef784a2a4655419bd6a4d274f3406ce009c4c5b45"],
+    ["2021-10-21", "https://github.com/woocommerce/woocommerce/issues/31011", "整行退款并回库后，保存原数量是否再扣", "130957ddf1c4b72df2b0235de6c694d7f59d193d6793e6ecda8f66f42907c37c"]
+  ],
+  "docs": ["https://woocommerce.com/document/woocommerce-refunds/", "https://woocommerce.com/document/managing-orders/order-statuses/"],
+  "assets": {
+    "wc1110.zip": ["https://downloads.wordpress.org/plugin/woocommerce.11.1.0.zip", "6bae9bf74d722b6deb15f049687c311cfafc26e3a5d8fa55ac6ea4b9a3a8df19"],
+    "wc-1110-checksums.json": ["https://downloads.wordpress.org/plugin-checksums/woocommerce/11.1.0.json", "3a90b8d1b8e17f5dd8d8c3e84f16821acde83a43963e13f81e16f767996f21af"],
+    "uci-retail.zip": ["https://archive.ics.uci.edu/static/public/352/online+retail.zip", "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b"],
+    "uci-retail-ii.zip": ["https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip", "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb"]
+  },
+  "retail": {
+    "credit": "Chen, Daqing. Online Retail (2015), DOI 10.24432/C5BW33 and Online Retail II (2012), DOI 10.24432/C5CG6D. UCI Machine Learning Repository. CC BY 4.0. Changes: filtered, grouped, joined, and de-identified counts.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "period": "主样本使用 352。仅取 502 首张表中早于 2010-12-01 的正向销售作为候选补充。第二张表不参与。",
+    "scope": "C 前缀为取消。只对有客户号、单价为正、数量为负、货号形如五位数字加可选英文字母后缀的行找候选。其余分开记录。负数本身不构成取消。",
+    "search": "客户号、货号、单价相同的正向数字发票。按发票合并同条件商品数量，单张须能覆盖该取消行，时间取组内最晚一行且严格早于取消。合并去重叠的样本查 30 天、90 天和全部可见历史，另查单用 352 的全部可见历史。保留原行，不自动去重或占用候选。多行命中同一唯一候选但合计超量时另外标记。",
+    "limit": "候选数衡量这套检索条件下的歧义，没有原单外键、退回签收、质检或退款回执，禁止按此自动退款或加库存。"
+  },
+  "shop": {
+    "stores": [["11.1.0", "cpt"], ["11.4.1", "cpt"], ["11.4.1", "hpos"]],
+    "seed": {"RAIL-A": [5, 12], "RAIL-B": [3, 9], "SPARE": [7, 15]},
+    "order": {"RAIL-A": 2, "RAIL-B": 1},
+    "policy": "两行未发货的测试订单被全部取消，库存应恢复至下单前。退款实验假设除了已明确可售回库的件数，其余售出品均不回库。回库独立于退款，退款额与订单行不能自动再改。SPARE、商品标识、价格、库存跟踪状态全程不变。检查库存及上限与上限加一的购物车响应。",
+    "scenarios": {
+      "normal": ["正常扣减后取消", [5,3]],
+      "never_debited": ["待支付直接取消", [5,3]],
+      "before_line": ["首件商品数量已改，订单行标记前中止，随后取消", [5,3]],
+      "after_first": ["第一行已记录扣减，第二行尚未执行时中止，随后取消", [5,3]],
+      "after_both": ["两行均已记录扣减，整单标记前中止，随后取消", [5,3]],
+      "interrupted_restore": ["正常扣减，取消时第一行已回库后中止", [5,3]],
+      "partial_good": ["A 部分退款 1 件，确认可售，勾选回库", [4,2]],
+      "partial_bad": ["A 部分退款 1 件，无可售回库，未勾选回库", [3,2]],
+      "full_save": ["A 整行退款 2 件并回库，按原数量保存订单行", [5,2]],
+      "delete_after_refund": ["A 整行退款 2 件，确认不可售，未勾回库。挂起后删除该行", [3,2]],
+      "money_only": ["仅补差价 3，无退件，回库选项开启", [3,2]]
+    }
+  }
+}

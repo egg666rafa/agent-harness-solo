@@ -1,0 +1,183 @@
+{
+  "sources": {
+    "main": {
+      "archive": "uci-retail.zip",
+      "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+      "book": "Online Retail.xlsx",
+      "sheet": "Online Retail",
+      "rows": 541909,
+      "first": "2010-12-01 08:26:00",
+      "last": "2011-12-09 12:50:00"
+    },
+    "prior": {
+      "archive": "uci-retail-ii.zip",
+      "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+      "book": "online_retail_II.xlsx",
+      "sheet": "Year 2009-2010",
+      "rows": 525461,
+      "first": "2009-12-01 07:45:00",
+      "last": "2010-12-09 20:01:00"
+    }
+  },
+  "credit": "Chen, Daqing. Online Retail (2015), DOI 10.24432/C5BW33 and Online Retail II (2012), DOI 10.24432/C5CG6D. UCI Machine Learning Repository. CC BY 4.0. Changes: filtered, grouped, joined, and de-identified counts.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "raw": {
+    "c_rows": 9288,
+    "invoices": 3836,
+    "outside_c_negative": 1336,
+    "missing_buyer": 135080,
+    "eligible_invoices": 3383,
+    "time_split": {
+      "main": 5,
+      "prior": 3
+    },
+    "overlap_matched": 22523,
+    "prior_excluded": 22523,
+    "prior_sales": 393190
+  },
+  "counts": {
+    "groups": {
+      "code": 366,
+      "eligible": 8539,
+      "missing_id": 383
+    },
+    "windows": {
+      "d30": {
+        "none": 2682,
+        "one": 5197,
+        "many": 660
+      },
+      "d90": {
+        "none": 1471,
+        "one": 5312,
+        "many": 1756
+      },
+      "main": {
+        "none": 1414,
+        "one": 4971,
+        "many": 2154
+      },
+      "extended": {
+        "none": 555,
+        "one": 4680,
+        "many": 3304
+      }
+    },
+    "changes": {
+      "d30_to_extended": {
+        "2->2": 660,
+        "1->1": 3452,
+        "1->2": 1745,
+        "0->0": 555,
+        "0->1": 1228,
+        "0->2": 899
+      },
+      "main_to_extended": {
+        "0->2": 351,
+        "0->1": 508,
+        "1->1": 4172,
+        "0->0": 555,
+        "1->2": 799,
+        "2->2": 2154
+      }
+    },
+    "distinct_six_fields": {
+      "retained": 8506,
+      "discarded": 33,
+      "hits": {
+        "none": 564,
+        "one": 4665,
+        "many": 3277
+      },
+      "conflicts": 61,
+      "groups": 30
+    },
+    "over_capacity": {
+      "groups": 32,
+      "rows": 65,
+      "first": [
+        3913,
+        21699
+      ]
+    }
+  },
+  "examples": {
+    "older_match": {
+      "row": 237,
+      "sku": "22556",
+      "day": "2010-12-01",
+      "units": 12,
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "source": "prior",
+          "row": 493578,
+          "qty": 12,
+          "day": "2010-11-26"
+        }
+      ]
+    },
+    "no_match": {
+      "row": 1980,
+      "sku": "22767",
+      "day": "2010-12-01",
+      "units": 2,
+      "candidate_count": 0,
+      "candidates": []
+    },
+    "more_choices": {
+      "row": 3695,
+      "sku": "21463",
+      "day": "2010-12-02",
+      "units": 1,
+      "candidate_count": 2,
+      "candidates": [
+        {
+          "source": "prior",
+          "row": 383124,
+          "qty": 2,
+          "day": "2010-10-10"
+        },
+        {
+          "source": "prior",
+          "row": 447069,
+          "qty": 4,
+          "day": "2010-11-10"
+        }
+      ]
+    },
+    "capacity": {
+      "row": 3913,
+      "sku": "22780",
+      "day": "2010-12-02",
+      "units": 4,
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "source": "prior",
+          "row": 491132,
+          "qty": 4,
+          "day": "2010-11-25"
+        }
+      ]
+    },
+    "capacity_again": {
+      "row": 21699,
+      "sku": "22780",
+      "day": "2010-12-09",
+      "units": 4,
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "source": "prior",
+          "row": 491132,
+          "qty": 4,
+          "day": "2010-11-25"
+        }
+      ]
+    }
+  },
+  "ledger_sha256": "7fe433049cf34acec904976e362c3768efc3314c5a1cc7ff05e17b87ff4ca9de",
+  "code": "48b285a0c834b7f9ec52dfe13bf9b1c5e3b40ad0890502dcc0b133edaac31dae",
+  "contract": "dfd0f59e8764b7d67e8e3f5bfdae15609ed272b76c82363117e885f3649f44c4"
+}

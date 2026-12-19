@@ -1,0 +1,121 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "solo": "a2e513c9ae8552ed1415a9e1cebfe292517427633c726e86034aba4b75874dab",
+  "budget": {
+    "posts": 16,
+    "tokens": 190000,
+    "max_single": 1,
+    "max_solo": 6,
+    "headroom": 9500
+  },
+  "arms": [
+    "direct_a",
+    "solo_a",
+    "solo_b",
+    "direct_b"
+  ],
+  "labels": {
+    "normal": "clean close none",
+    "never_debited": "unused close none",
+    "before_line": "missing review log",
+    "after_first": "split lines none",
+    "after_both": "split lines none",
+    "interrupted_restore": "pending order none",
+    "partial_good": "back close none",
+    "partial_bad": "scrap close none",
+    "full_save": "back close none",
+    "delete_after_refund": "removed review ledger",
+    "money_only": "credit close none",
+    "manual": "edited review operator",
+    "coverage_gap": "gap review log",
+    "unchecked": "unknown review quality",
+    "older_match": "one review original",
+    "more_choices": "many review original",
+    "capacity": "excess review original",
+    "no_match": "zero review original"
+  },
+  "sources": {
+    "data/diagnosis.txt": "c66bce096ddbda4736b153f3cadb75ea082e8b9707a710962faba11d2f2b4aaa",
+    "data/after_sales.json": "dfd0f59e8764b7d67e8e3f5bfdae15609ed272b76c82363117e885f3649f44c4",
+    "diagnosis.py": "4b85289217edb1520b33e1185721e8efa9fe7dce3b467092193a34080342b4d6",
+    "trial.py": "0ee9cd32f869f52178382cfc186d3750f14f3521631ddb14e80d68c21ace140d",
+    "generate.py": "917619d74956bbdd93163e3ccdb1444c23fd255d3b0456aae9e64a3072201b10",
+    "evidence/retail.csv": "7fe433049cf34acec904976e362c3768efc3314c5a1cc7ff05e17b87ff4ca9de",
+    "evidence/retail.json": "4a80890f19a1fb136afdb4d5321b238638125b0447a2a5d4dcf983a0bf3cf6bf",
+    "evidence/after_sales.json": "7b3c13b19e1a40a1ed8b80061b4990375b02ba278d16999a81d29f98492d3883",
+    "evidence/reconcile.json": "18d75bbf398a29592f6d3cc605868bd6240fa5ac409e13d8639a1baa6042c533"
+  },
+  "panels": {
+    "a": {
+      "visible": {
+        "store": "id\tstatus\tstock_AB\torder_flag\tdebit_AB\treturned_AB\trefund_amount\trefund_A\nT01\ton-hold\t5/2\t1\tx/1\tx/0\t24\t2\nT04\tcancelled\t5/3\t0\t-/-\t0/0\t0\t0\nT05\tcancelled\t5/3\t0\t-/-\t0/0\t0\t0\nT06\tprocessing\t3/2\t1\t2/1\t0/0\t12\t1\nT07\tcancelled\t5/2\t0\t2/1\t0/0\t0\t0\nT08\tprocessing\t3/2\t1\t2/1\t0/0\t12\t1\nT09\tcancelled\t5/2\t1\t-/1\t0/0\t0\t0\nT10\tprocessing\t3/2\t1\t2/1\t0/0\t3\t0\nT11\tcancelled\t3/2\t0\t2/1\t0/0\t0\t0\nT12\tcancelled\t3/3\t0\t2/-\t0/0\t0\t0\nT13\tcancelled\t3/3\t0\t-/-\t0/0\t0\t0\nT15\tcancelled\t3/3\t0\t2/-\t0/0\t0\t0\nT16\tprocessing\t5/2\t1\t0/1\t2/0\t24\t2\nT18\tprocessing\t4/2\t1\t1/1\t1/0\t12\t1",
+        "files": {
+          "events.tsv": "id\tchanges\tsources_A\tsources_B\nT01\tprocess=3/2>refund=3/2>hold=3/2>delete=5/2\t-\t-\nT04\tprocess=3/2>cancel=5/3\torder,order_restore\torder,order_restore\nT05\tcancel=5/3\t-\t-\nT06\tprocess=3/2>refund=3/2\t-\t-\nT07\tprocess=3/2>cancel=3/2>adjust=5/2\torder,import\torder\nT08\tprocess=3/2>refund=3/2\t-\t-\nT09\tprocess=3/2>cancel=5/2\torder,order_restore\torder\nT10\tprocess=3/2>refund=3/2\t-\t-\nT11\tprocess=3/2>cancel=3/2\torder\torder\nT12\t?>cancel=3/3\t-\t-\nT13\tprocess=3/3>cancel=3/3\tcli\t-\nT15\tprocess=3/3>cancel=3/3\torder\t-\nT16\tprocess=3/2>refund=5/2>save=5/2\t-\t-\nT18\tprocess=3/2>refund=4/2\t-\t-",
+          "checks.tsv": "id\tcomplete\twarehouse\nT01\t1\tA不可售2\nT04\t1\t未发货\nT05\t1\t未发货\nT06\t1\t质检未回\nT07\t1\t未发货\nT08\t1\tA不可售1\nT09\t1\t未发货\nT10\t1\t差价补偿\nT11\t1\t未发货\nT12\t0\t未发货\nT13\t1\t未发货\nT15\t1\t未发货\nT16\t1\tA可售2\nT18\t1\tA可售1",
+          "matches.tsv": "id\tcancel_qty\thits30\thits_all\tcapacity\tclaims\nT02\t4\t1\t1\t4\t8\nT03\t12\t1\t1\t12\t12\nT14\t1\t1\t2\t-\t-\nT17\t2\t0\t0\t-\t-"
+        }
+      },
+      "ids": {
+        "T01": "delete_after_refund",
+        "T02": "capacity",
+        "T03": "older_match",
+        "T04": "normal",
+        "T05": "never_debited",
+        "T06": "unchecked",
+        "T07": "manual",
+        "T08": "partial_bad",
+        "T09": "interrupted_restore",
+        "T10": "money_only",
+        "T11": "after_both",
+        "T12": "coverage_gap",
+        "T13": "before_line",
+        "T14": "more_choices",
+        "T15": "after_first",
+        "T16": "full_save",
+        "T17": "no_match",
+        "T18": "partial_good"
+      },
+      "prompts": {
+        "direct": "56b86f2f0f972edf82e76b2b5172ad835856275f2199b10def162a20546e837b",
+        "solo": "26a5225518298b482a11a02c2d9d46f169afa7b6bc03f5424e57dc9140406377"
+      }
+    },
+    "b": {
+      "visible": {
+        "store": "id\tstatus\tstock_AB\torder_flag\tdebit_AB\treturned_AB\trefund_amount\trefund_A\nT01\tcancelled\t3/2\t0\t2/1\t0/0\t0\t0\nT03\tcancelled\t5/2\t0\t2/1\t0/0\t0\t0\nT06\tprocessing\t4/2\t1\t1/1\t1/0\t12\t1\nT07\tprocessing\t5/2\t1\t0/1\t2/0\t24\t2\nT08\tcancelled\t3/3\t0\t2/-\t0/0\t0\t0\nT09\tcancelled\t5/2\t1\t-/1\t0/0\t0\t0\nT10\tcancelled\t5/3\t0\t-/-\t0/0\t0\t0\nT11\tprocessing\t3/2\t1\t2/1\t0/0\t3\t0\nT12\tprocessing\t3/2\t1\t2/1\t0/0\t12\t1\nT13\tprocessing\t3/2\t1\t2/1\t0/0\t12\t1\nT15\tcancelled\t5/3\t0\t-/-\t0/0\t0\t0\nT16\ton-hold\t5/2\t1\tx/1\tx/0\t24\t2\nT17\tcancelled\t3/3\t0\t-/-\t0/0\t0\t0\nT18\tcancelled\t3/3\t0\t2/-\t0/0\t0\t0",
+        "files": {
+          "events.tsv": "id\tchanges\tsources_A\tsources_B\nT01\tprocess=3/2>cancel=3/2\torder\torder\nT03\tprocess=3/2>cancel=3/2>adjust=5/2\torder,import\torder\nT06\tprocess=3/2>refund=4/2\t-\t-\nT07\tprocess=3/2>refund=5/2>save=5/2\t-\t-\nT08\t?>cancel=3/3\t-\t-\nT09\tprocess=3/2>cancel=5/2\torder,order_restore\torder\nT10\tprocess=3/2>cancel=5/3\torder,order_restore\torder,order_restore\nT11\tprocess=3/2>refund=3/2\t-\t-\nT12\tprocess=3/2>refund=3/2\t-\t-\nT13\tprocess=3/2>refund=3/2\t-\t-\nT15\tcancel=5/3\t-\t-\nT16\tprocess=3/2>refund=3/2>hold=3/2>delete=5/2\t-\t-\nT17\tprocess=3/3>cancel=3/3\tcli\t-\nT18\tprocess=3/3>cancel=3/3\torder\t-",
+          "checks.tsv": "id\tcomplete\twarehouse\nT01\t1\t未发货\nT03\t1\t未发货\nT06\t1\tA可售1\nT07\t1\tA可售2\nT08\t0\t未发货\nT09\t1\t未发货\nT10\t1\t未发货\nT11\t1\t差价补偿\nT12\t1\tA不可售1\nT13\t1\t质检未回\nT15\t1\t未发货\nT16\t1\tA不可售2\nT17\t1\t未发货\nT18\t1\t未发货",
+          "matches.tsv": "id\tcancel_qty\thits30\thits_all\tcapacity\tclaims\nT02\t2\t0\t0\t-\t-\nT04\t4\t1\t1\t4\t8\nT05\t1\t1\t2\t-\t-\nT14\t12\t1\t1\t12\t12"
+        }
+      },
+      "ids": {
+        "T01": "after_both",
+        "T02": "no_match",
+        "T03": "manual",
+        "T04": "capacity",
+        "T05": "more_choices",
+        "T06": "partial_good",
+        "T07": "full_save",
+        "T08": "coverage_gap",
+        "T09": "interrupted_restore",
+        "T10": "normal",
+        "T11": "money_only",
+        "T12": "partial_bad",
+        "T13": "unchecked",
+        "T14": "older_match",
+        "T15": "never_debited",
+        "T16": "delete_after_refund",
+        "T17": "before_line",
+        "T18": "after_first"
+      },
+      "prompts": {
+        "direct": "57e159120412799cee0c9e85511dcec893122ddb653ffc0b73a2730eb9fa21af",
+        "solo": "e594765844a699bc7720d11bdff3bdc314ab6ce988a6d2e956e79fc88e46e381"
+      }
+    }
+  },
+  "metric": "Exact stage, action and evidence. All relevant rows delivered. Authorized restores must also close and be stable in native replay. Declined, partial or interrupted responses reported separately.",
+  "stop": "No additional batch if no new supported case over the rule policy. Do not combine the two permutations as independent tickets."
+}

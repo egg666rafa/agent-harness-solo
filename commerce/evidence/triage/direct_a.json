@@ -1,0 +1,28 @@
+{
+  "terminal": "failed",
+  "failure": "provider_error",
+  "reads": [],
+  "files": [],
+  "arm": "direct_a",
+  "protocol": "a195dfd726194e8bc02f5bbc6a3b5cfa9eb38cc15e5be228ccc372bda8d1aeaa",
+  "elapsed_ms": 343,
+  "calls": [
+    {
+      "n": 1,
+      "arm": "direct_a",
+      "reserve": 20474,
+      "actual": null,
+      "details": {
+        "request_sha256": "873d34a149aa701c2a2bf558df7b596e69a3c6f8b79174793e49db0796cda5dc",
+        "request_bytes": 6650,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "max_output": 3300,
+        "exception": "URLError",
+        "elapsed_ms": 343
+      }
+    }
+  ],
+  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "decisions": {}
+}

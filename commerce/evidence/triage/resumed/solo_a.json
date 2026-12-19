@@ -1,0 +1,72 @@
+{
+  "turn": "5945f41a8b65437faddbb45d83364426",
+  "terminal": "failed",
+  "cleanup": true,
+  "reads": [
+    {
+      "file": "events.tsv",
+      "start": 1,
+      "count": 15,
+      "verified": true,
+      "sha256": "34005cdf9eaeaa9449f19ae1581e6496c58a41e827b552d8c6d255015f434d9b"
+    },
+    {
+      "file": "checks.tsv",
+      "start": 1,
+      "count": 15,
+      "verified": true,
+      "sha256": "64f9805d4b3c8f42c42577578d71bc7e2dc7723299930c2b896609a477856b2e"
+    },
+    {
+      "file": "matches.tsv",
+      "start": 1,
+      "count": 5,
+      "verified": true,
+      "sha256": "3c8889825c8e71ab3229b6ddc5338b3a04ce2c39fe2c54811680aa354d8cba56"
+    }
+  ],
+  "files": [
+    "checks.tsv",
+    "events.tsv",
+    "matches.tsv"
+  ],
+  "failure": null,
+  "arm": "solo_a",
+  "protocol": "a195dfd726194e8bc02f5bbc6a3b5cfa9eb38cc15e5be228ccc372bda8d1aeaa",
+  "driver": "6b189ae5db486a7d447c4d93429268d9124ef16d2e6caef9574dc4d51236018a",
+  "elapsed_ms": 6453,
+  "calls": [
+    {
+      "n": 2,
+      "arm": "solo_a",
+      "reserve": 22620,
+      "actual": null,
+      "details": {
+        "request_sha256": "00cb3523402b7c0445489bd8d4e3e1bae678339094d12cd5193d70edf1ded382",
+        "request_bytes": 8796,
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "max_output": 3300,
+        "exception": "ConnectionError",
+        "elapsed_ms": 2797
+      }
+    }
+  ],
+  "transport": [
+    {
+      "request_sha256": "00cb3523402b7c0445489bd8d4e3e1bae678339094d12cd5193d70edf1ded382",
+      "pre_send": [
+        "SSLEOFError",
+        "SSLEOFError",
+        "SSLEOFError",
+        "SSLEOFError",
+        "SSLEOFError"
+      ],
+      "dispatched": false
+    }
+  ],
+  "resumed_from": "e8a77778a2ea486aaf4c7285401a0e51ef43d7bb59f04483ff891a6a7c2e5d65",
+  "replay_count": 3,
+  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "decisions": {}
+}
